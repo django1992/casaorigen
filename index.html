@@ -151,10 +151,10 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 3. SECCIÓN DE AGENDA DIRECTA (#agenda) — GOOGLE CALENDAR INCRUSTADO   -->
+    <!-- 3. SECCIÓN DE AGENDA DIRECTA (#agenda) — CAL.COM + REDIRECCIÓN AUTO   -->
     <!-- ===================================================================== -->
     <section id="agenda" class="bg-charcoal py-12 sm:py-20 px-4 sm:px-6 border-t border-charcoalBorder/70">
-      <div class="max-w-4xl mx-auto">
+      <div class="max-w-5xl mx-auto">
         <!-- Encabezado de Agenda -->
         <div class="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <div class="inline-flex items-center gap-2 text-[11px] tracking-[0.22em] text-gold uppercase font-semibold mb-2">
@@ -164,29 +164,56 @@
             Reserva 45 minutos para conversar sobre tu familia
           </h2>
           <p class="text-sm sm:text-base text-boneMuted leading-relaxed">
-            Elige el día y la hora que mejor te convenga (en tu zona horaria). Te atenderé personalmente por Zoom o videollamada de WhatsApp.
+            Elige el día y la hora que mejor te convenga (en tu zona horaria). Te atenderé personalmente por videollamada.
           </p>
         </div>
 
-        <!-- Contenedor del iframe de Google Calendar -->
-        <div class="bg-white border border-gold/40 rounded-2xl overflow-hidden shadow-2xl">
-          <!-- Google Calendar Appointment Scheduling begin -->
-          <iframe
-            src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1bQ3Y0URc5a4i-kBE0-xgYPwHL9nvvRo7xfMG2_Gb6Xonk8yaexRvBWsimtV_-3OlfiZP9K3CM?gv=true"
-            title="Agendar llamada con Casa Origen"
-            style="border: 0"
-            width="100%"
-            height="680"
-            frameborder="0"
-          ></iframe>
-          <!-- end Google Calendar Appointment Scheduling -->
+        <!-- Contenedor del Calendario Inline de Cal.com -->
+        <div class="bg-charcoalSoft border border-gold/30 rounded-2xl overflow-hidden shadow-2xl p-2 sm:p-4">
+          <!-- Cal inline embed code begins -->
+          <div style="width:100%;min-height:600px;overflow:auto" id="my-cal-inline-proyecto-casa-origen"></div>
+          <script type="text/javascript">
+            (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if (typeof namespace === "string") { cal.ns[namespace] = cal.ns[namespace] || api; p(cal.ns[namespace], ar); p(cal, ["initNamespace", namespace]); } else p(cal, ar); return; } p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+            Cal("init", "proyecto-casa-origen", { origin: "https://app.cal.com" });
+            Cal.config = Cal.config || {};
+            Cal.config.forwardQueryParams = true;
+
+            Cal.ns["proyecto-casa-origen"]("inline", {
+              elementOrSelector: "#my-cal-inline-proyecto-casa-origen",
+              config: { "layout": "month_view", "useSlotsViewOnSmallScreen": "true", "theme": "dark" },
+              calLink: "humberto-henriquez-w3c29f/proyecto-casa-origen"
+            });
+
+            Cal.ns["proyecto-casa-origen"]("ui", {
+              "theme": "dark",
+              "cssVarsPerTheme": {
+                "dark": { "cal-brand": "#B89B5E" },
+                "light": { "cal-brand": "#B89B5E" }
+              },
+              "hideEventTypeDetails": false,
+              "layout": "month_view"
+            });
+
+            // Redirección automática gratuita a gracias.html al completar la reserva
+            (function () {
+              var redirected = false;
+              function goToThanks() {
+                if (redirected) return;
+                redirected = true;
+                window.location.href = "gracias.html";
+              }
+              Cal.ns["proyecto-casa-origen"]("on", { action: "bookingSuccessful", callback: goToThanks });
+              Cal.ns["proyecto-casa-origen"]("on", { action: "bookingSuccessfulV2", callback: goToThanks });
+            })();
+          </script>
+          <!-- Cal inline embed code ends -->
         </div>
 
         <!-- Enlace de respaldo discreto debajo del calendario -->
         <p class="text-center text-xs text-boneMuted mt-4">
           ¿Problemas para ver el calendario?
           <a
-            href="https://calendar.app.google/jYNMdck8N8c39fEm9"
+            href="https://cal.com/humberto-henriquez-w3c29f/proyecto-casa-origen"
             target="_blank"
             rel="noopener noreferrer"
             class="text-gold hover:text-goldLight underline underline-offset-4 ml-1"
