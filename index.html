@@ -271,4 +271,726 @@
 
           <!-- PASO 2: Las 4 Preguntas Filtro Exactas -->
           <form id="booking-step-2" class="hidden space-y-5" novalidate>
-            <div class="flex flex-wrap items-center
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-charcoal px-4 py-3 rounded-xl border border-charcoalBorder text-xs sm:text-sm">
+              <span class="text-bone">
+                Horario elegido: <strong id="summary-slot-banner" class="text-gold font-semibold"></strong>
+              </span>
+              <button type="button" id="btn-back-step-1" class="text-gold hover:underline text-xs font-medium">
+                Cambiar día u hora
+              </button>
+            </div>
+
+            <!-- Mensaje de validación amigable (sin alert) -->
+            <div id="form-error-box" class="hidden bg-red-950/60 border border-red-400/40 text-bone text-xs sm:text-sm px-4 py-3 rounded-xl">
+              Por favor completa tu nombre, número de WhatsApp y la ciudad de tus padres para confirmar la llamada.
+            </div>
+
+            <!-- Pregunta 1 -->
+            <div>
+              <label class="block text-sm font-medium text-bone mb-2">
+                1. Nombre completo y número de WhatsApp <span class="text-gold">*</span>
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input
+                  type="text"
+                  id="input-name"
+                  required
+                  placeholder="Tu nombre y apellido"
+                  class="w-full bg-charcoal border border-charcoalBorder focus:border-gold rounded-xl px-4 py-3 text-sm text-bone placeholder-boneMuted/50 focus:outline-none"
+                />
+                <input
+                  type="tel"
+                  id="input-whatsapp"
+                  required
+                  placeholder="WhatsApp (ej. +1 305 555 0192)"
+                  class="w-full bg-charcoal border border-charcoalBorder focus:border-gold rounded-xl px-4 py-3 text-sm text-bone placeholder-boneMuted/50 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Pregunta 2 -->
+            <div>
+              <label for="input-city-age" class="block text-sm font-medium text-bone mb-2">
+                2. ¿En qué ciudad de Venezuela viven tus padres y qué edad tienen aproximadamente? <span class="text-gold">*</span>
+              </label>
+              <input
+                type="text"
+                id="input-city-age"
+                required
+                placeholder="Ej. Caracas, mi mamá tiene 74 años y mi papá 78"
+                class="w-full bg-charcoal border border-charcoalBorder focus:border-gold rounded-xl px-4 py-3 text-sm text-bone placeholder-boneMuted/50 focus:outline-none"
+              />
+            </div>
+
+            <!-- Pregunta 3 -->
+            <div>
+              <label class="block text-sm font-medium text-bone mb-2">
+                3. ¿Tienes hijos o familiares en EE. UU. para quienes serían útiles los subtítulos en inglés?
+              </label>
+              <div class="grid grid-cols-3 gap-3">
+                <label class="cursor-pointer">
+                  <input type="radio" name="english_subs" value="Sí" checked class="peer sr-only" />
+                  <div class="text-center py-2.5 px-3 rounded-xl border border-charcoalBorder bg-charcoal text-sm text-boneMuted peer-checked:border-gold peer-checked:bg-gold/15 peer-checked:text-bone peer-checked:font-semibold transition">
+                    Sí
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="english_subs" value="No" class="peer sr-only" />
+                  <div class="text-center py-2.5 px-3 rounded-xl border border-charcoalBorder bg-charcoal text-sm text-boneMuted peer-checked:border-gold peer-checked:bg-gold/15 peer-checked:text-bone peer-checked:font-semibold transition">
+                    No
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="english_subs" value="Quizás" class="peer sr-only" />
+                  <div class="text-center py-2.5 px-3 rounded-xl border border-charcoalBorder bg-charcoal text-sm text-boneMuted peer-checked:border-gold peer-checked:bg-gold/15 peer-checked:text-bone peer-checked:font-semibold transition">
+                    Quizás
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pregunta 4 -->
+            <div>
+              <label for="input-special-date" class="block text-sm font-medium text-bone mb-2">
+                4. ¿Hay alguna fecha especial en mente para tener el documental listo (cumpleaños, Día de la Madre/Padre, Navidad)?
+              </label>
+              <input
+                type="text"
+                id="input-special-date"
+                placeholder="Ej. Cumpleaños 75 en agosto / Navidad / Sin fecha específica"
+                class="w-full bg-charcoal border border-charcoalBorder focus:border-gold rounded-xl px-4 py-3 text-sm text-bone placeholder-boneMuted/50 focus:outline-none"
+              />
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="w-full bg-gold hover:bg-goldLight text-charcoal font-semibold py-4 px-6 rounded-xl transition duration-300 shadow-lg text-sm sm:text-base"
+              >
+                Confirmar llamada de descubrimiento (45 min)
+              </button>
+            </div>
+          </form>
+
+          <!-- PASO 3: Estado de Confirmación con enlace a WhatsApp -->
+          <div id="booking-step-3" class="hidden text-center py-4 sm:py-6 max-w-xl mx-auto">
+            <div class="w-14 h-14 rounded-full bg-gold/20 border border-gold text-gold flex items-center justify-center mx-auto mb-4">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-1">
+              RESERVA LISTA
+            </p>
+            <h3 class="font-cormorant text-3xl sm:text-4xl text-bone mb-3">
+              ¡Gracias, <span id="confirm-user-name"></span>!
+            </h3>
+            <p class="text-sm text-boneMuted leading-relaxed mb-5">
+              Hemos registrado tu <strong class="text-bone">llamada de descubrimiento de 45 minutos</strong> para el <strong id="confirm-slot-text" class="text-bone"></strong>. Haz clic abajo para recibir el enlace de la reunión directamente en tu WhatsApp.
+            </p>
+
+            <div class="bg-charcoal border border-charcoalBorder rounded-xl p-4 text-left text-xs sm:text-sm text-boneMuted space-y-1.5 mb-6">
+              <p><strong class="text-bone">Padres en Venezuela:</strong> <span id="confirm-city-text"></span></p>
+              <p><strong class="text-bone">Subtítulos en inglés:</strong> <span id="confirm-subs-text"></span></p>
+              <p><strong class="text-bone">Fecha especial:</strong> <span id="confirm-date-special"></span></p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <!-- Reemplazar el número 584120000000 en JS por tu número real de WhatsApp -->
+              <a
+                id="whatsapp-confirm-link"
+                href="https://wa.me/584120000000"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold hover:bg-goldLight text-charcoal font-semibold px-6 py-3.5 rounded-xl transition shadow-md text-sm"
+              >
+                <span>Confirmar recepción por WhatsApp</span>
+              </a>
+              <button
+                type="button"
+                id="btn-reset-booking"
+                class="w-full sm:w-auto text-xs text-boneMuted hover:text-bone underline py-2 px-4"
+              >
+                Editar información
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SECCIÓN CÓMO FUNCIONA (#F5EFE6 Fondo Crema Claro)                  -->
+    <!-- ===================================================================== -->
+    <section class="bg-cream text-charcoal py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-6xl mx-auto">
+        <!-- Encabezado -->
+        <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+          <p class="text-[11px] font-semibold tracking-[0.24em] text-gold uppercase mb-3">
+            EL MÉTODO CASA ORIGEN
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-5xl font-semibold text-charcoal leading-tight">
+            Tú coordinas desde Estados Unidos. Nosotros cuidamos cada detalle en Venezuela.
+          </h2>
+        </div>
+
+        <!-- 3 Tarjetas Editoriales con Números Romanos -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mb-14 sm:mb-16">
+          <!-- Paso I -->
+          <article class="bg-creamCard/70 border border-gold/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="font-cinzel text-2xl sm:text-3xl text-gold font-semibold block mb-3">
+                I.
+              </span>
+              <div class="w-10 h-px bg-gold mb-4"></div>
+              <h3 class="font-cormorant text-2xl sm:text-[1.65rem] font-semibold text-charcoal leading-snug mb-3">
+                Preparación y "El Ritual de las Fotos"
+              </h3>
+              <p class="text-sm sm:text-[15px] text-charcoal/80 leading-relaxed">
+                Nos cuentas sobre su vida y te guiamos para reunir las fotos antiguas clave. 48 horas antes, le enviamos a tus padres una guía sencilla de temas para que se sientan tranquilos, nunca examinados.
+              </p>
+            </div>
+          </article>
+
+          <!-- Paso II -->
+          <article class="bg-creamCard/70 border border-gold/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="font-cinzel text-2xl sm:text-3xl text-gold font-semibold block mb-3">
+                II.
+              </span>
+              <div class="w-10 h-px bg-gold mb-4"></div>
+              <h3 class="font-cormorant text-2xl sm:text-[1.65rem] font-semibold text-charcoal leading-snug mb-3">
+                Dos sesiones cálidas en la comodidad de su casa
+              </h3>
+              <p class="text-sm sm:text-[15px] text-charcoal/80 leading-relaxed">
+                Nuestro equipo llega a su hogar, monta en 15 minutos y conduce una conversación relajada (como una sobremesa con café) dividida en 2 días cortos para que no se cansen.
+              </p>
+            </div>
+          </article>
+
+          <!-- Paso III -->
+          <article class="bg-creamCard/70 border border-gold/30 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+            <div>
+              <span class="font-cinzel text-2xl sm:text-3xl text-gold font-semibold block mb-3">
+                III.
+              </span>
+              <div class="w-10 h-px bg-gold mb-4"></div>
+              <h3 class="font-cormorant text-2xl sm:text-[1.65rem] font-semibold text-charcoal leading-snug mb-3">
+                Edición cinematográfica y archivo para siempre
+              </h3>
+              <p class="text-sm sm:text-[15px] text-charcoal/80 leading-relaxed">
+                Editamos su historia en 9 capítulos con sus fotos antiguas integradas, música sutil, opción de subtítulos en inglés y un respaldo digital listo para heredar a tus hijos y nietos.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Vitrina de los 9 Capítulos del Documental -->
+        <div class="bg-charcoal text-bone rounded-2xl p-6 sm:p-9 border border-gold/30 shadow-xl">
+          <div class="text-center mb-5">
+            <p class="text-[10px] sm:text-xs tracking-[0.24em] text-gold uppercase font-semibold mb-1">
+              ESTRUCTURA NARRATIVA DE 9 BLOQUES
+            </p>
+            <p class="font-cormorant italic text-xl sm:text-2xl text-bone">
+              Cada etapa de su vida ordenada por capítulos (toca uno para explorar)
+            </p>
+          </div>
+
+          <div id="chapters-pills" class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+            <button type="button" data-chapter-desc="Dónde nacieron, el aroma de su primera casa, sus padres, abuelos y recuerdos de niñez." class="chapter-pill px-3.5 py-2 rounded-full text-xs sm:text-sm border border-gold bg-gold text-charcoal font-semibold transition">
+              I. Infancia
+            </button>
+            <button type="button" data-chapter-desc="Sus años de juventud, travesuras, sueños tempranos y cómo era la Venezuela donde crecieron." class="chapter-pill px-3.5 py-2 rounded-full text-xs sm:text-sm border border-charcoalBorder bg-charcoalSoft text-bone hover:border-gold/60 transition">
+              II. Adolescencia
+            </button>
+            <button type="button" data-chapter-desc="Su formación, mentores, sacrificios para salir adelante y primeras grandes decisiones." class="chapter-pill px-3.5 py-2 rounded-full text-xs sm:text-sm border border-charcoalBorder bg-charcoalSoft text-bone hover:border-gold/60 transition">
+              III. Estudios
+            </button>
+            <button type="button" data-chapter-desc="Sus oficios, carrera, batallas superadas y los logros que les llenan de mayor orgullo." class="chapter-pill px-3.5 py-2 rounded-full text-xs sm:text-sm border border-charcoalBorder bg-charcoalSoft text-bone hover:border-gold/60 transition">
+              IV. Vida Profesional
+            </button>
+            <button type="button" data-chapter-desc="Cómo conocieron al amor de su vida y construyeron su propio camino juntos." class="chapter-pill px-3.5 py-2 rounded-full text-xs sm:text-sm border border-charcoalBorder bg-charcoalSoft text-bone hover:border-gold/60 transition">
+              V. Amor
+            </button>
+            <button type="button" data-chapter-desc="La llegada de los hijos, anécdotas en casa, recetas y tradiciones que no deben perderse." class="chapter-pill px-3.5 py-2 rounded-full text-xs sm:text-sm border border-charcoalBorder bg-charcoalSoft text-bone hover:border-gold/60 transition">
+              VI. Familia
+            </button>
+            <button type="button" data-chapter-desc="Los amigos de toda la vida y las personas que dejaron huella en su historia." class="chapter-pill px-3.5 py-2 rounded-full text-xs sm:text-sm border border-charcoalBorder bg-charcoalSoft text-bone hover:border-gold/60 transition">
+              VII. Amistad
+            </button>
+            <button type="button" data-chapter-desc="Cómo ven la vida hoy, qué les da paz y lo que aprendieron con el paso de los años." class="chapter-pill px-3.5 py-2 rounded-full text-xs sm:text-sm border border-charcoalBorder bg-charcoalSoft text-bone hover:border-gold/60 transition">
+              VIII. Vejez
+            </button>
+            <button type="button" data-chapter-desc="Mirando directo a cámara: consejos, valores y su bendición para nietos y tataranietos." class="chapter-pill px-3.5 py-2 rounded-full text-xs sm:text-sm border border-charcoalBorder bg-charcoalSoft text-bone hover:border-gold/60 transition">
+              IX. Legado
+            </button>
+          </div>
+
+          <p id="chapter-preview-text" class="text-center text-xs sm:text-sm text-goldLight mt-5 min-h-[1.5rem]">
+            Dónde nacieron, el aroma de su primera casa, sus padres, abuelos y recuerdos de niñez.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. QUIÉN ESTÁ DETRÁS — BLOQUE DE CONFIANZA (#161616)                  -->
+    <!-- ===================================================================== -->
+    <section class="bg-charcoal text-bone py-16 sm:py-24 px-4 sm:px-6 border-t border-charcoalBorder">
+      <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-12 items-center">
+
+        <!-- Columna Izquierda: Marco Cálido para Foto Real del Fundador -->
+        <div class="md:col-span-5">
+          <!-- =============================================================== -->
+          <!-- NOTA PARA TU FOTO REAL: Reemplaza el div interior por:          -->
+          <!-- <img src="tu-foto-con-mama.jpg" alt="Fundador de Casa Origen"   -->
+          <!--      class="w-full h-full object-cover rounded-xl" />           -->
+          <!-- =============================================================== -->
+          <div class="relative bg-charcoalSoft border border-gold/35 rounded-2xl p-4 shadow-2xl">
+            <div class="aspect-[4/5] rounded-xl bg-[radial-gradient(circle_at_top,#2D251E_0%,#171412_100%)] border border-charcoalBorder flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
+              <!-- Ilustración editorial minimalista de álbum y cámara -->
+              <svg class="w-16 h-16 text-gold/80 mb-4" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 48 48" aria-hidden="true">
+                <rect x="8" y="12" width="32" height="24" rx="3" />
+                <circle cx="24" cy="24" r="6.5" />
+                <path d="M16 12l2.5-4h11L32 12" />
+                <circle cx="34" cy="17" r="1.5" fill="currentColor" />
+              </svg>
+              <p class="font-cormorant italic text-xl text-bone mb-2">
+                Detrás de cámaras en Caracas
+              </p>
+              <p class="text-xs text-boneMuted leading-relaxed max-w-[220px]">
+                Espacio reservado para tu fotografía real junto a tu mamá o revisando álbumes familiares durante el rodaje.
+              </p>
+              <span class="mt-4 inline-block text-[10px] tracking-[0.2em] uppercase text-gold border border-gold/30 rounded-full px-3 py-1">
+                Foto del Fundador
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna Derecha: Historia Real del Fundador -->
+        <div class="md:col-span-7">
+          <p class="text-[11px] font-semibold tracking-[0.24em] text-gold uppercase mb-3">
+            CONFIANZA Y TRATO HUMANO
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-5xl font-medium text-bone leading-tight mb-6">
+            Por qué creé Casa Origen
+          </h2>
+
+          <blockquote class="space-y-4 font-cormorant text-xl sm:text-2xl text-bone/95 leading-relaxed border-l-2 border-gold pl-5 sm:pl-6 italic">
+            <p>
+              "Empecé este proyecto grabando a mi propia mamá de 74 años. Cuando empecé a buscar sus fotos viejas junto a mi sobrina, sentí que estaba redescubriendo una parte de mi historia que casi pierdo al emigrar. En medio de la entrevista, ella mencionó que ya se le empezaban a olvidar las cosas… y ahí entendí que este no era un video cualquiera, sino un regalo contra el reloj.
+            </p>
+            <p>
+              En Casa Origen no enviamos desconocidos con una cámara fría. Cuidamos a tus padres con el mismo respeto, paciencia y cariño con el que cuidé a la mía."
+            </p>
+          </blockquote>
+
+          <p class="mt-6 text-xs sm:text-sm tracking-wider text-gold font-medium uppercase">
+            — Fundador de Casa Origen · Caracas, Venezuela
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. PREGUNTAS FRECUENTES (#F5EFE6 Fondo Crema Claro)                   -->
+    <!-- ===================================================================== -->
+    <section class="bg-cream text-charcoal py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-10 sm:mb-14">
+          <p class="text-[11px] font-semibold tracking-[0.24em] text-gold uppercase mb-2">
+            TRANQUILIDAD PARA TU FAMILIA
+          </p>
+          <h2 class="font-cormorant text-3xl sm:text-5xl font-semibold text-charcoal">
+            Preguntas Frecuentes
+          </h2>
+        </div>
+
+        <!-- Acordeón Interactivo -->
+        <div class="space-y-3.5" id="faq-accordion">
+          <!-- FAQ 1 -->
+          <div class="bg-creamCard/70 border border-gold/30 rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5 focus:outline-none"
+              aria-expanded="true"
+            >
+              <span class="font-cormorant text-xl sm:text-2xl font-semibold text-charcoal">
+                ¿Y si a mi papá o mamá le da pena la cámara?
+              </span>
+              <span class="faq-icon w-7 h-7 rounded-full border border-gold text-gold flex items-center justify-center shrink-0 transition-transform duration-300 rotate-45">
+                +
+              </span>
+            </button>
+            <div class="faq-content px-6 pb-5 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+              Es lo más normal al principio. Por eso les enviamos los temas generales 48 horas antes, usamos fotos antiguas para disparar recuerdos de forma natural y conducimos todo como una charla con café, sin preguntas incómodas ni presión.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="bg-creamCard/70 border border-gold/30 rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5 focus:outline-none"
+              aria-expanded="false"
+            >
+              <span class="font-cormorant text-xl sm:text-2xl font-semibold text-charcoal">
+                ¿Cómo garantizan la seguridad y comodidad en su casa en Venezuela?
+              </span>
+              <span class="faq-icon w-7 h-7 rounded-full border border-gold text-gold flex items-center justify-center shrink-0 transition-transform duration-300">
+                +
+              </span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+              Antes de la grabación tenemos una llamada de descubrimiento de 45 minutos contigo para presentarnos, conocer la historia de tu familia y coordinar todo. Siempre recomendamos que haya un familiar o persona de confianza presente en casa durante las sesiones, y trabajamos únicamente con un equipo reducido, puntual y de absoluta confianza.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="bg-creamCard/70 border border-gold/30 rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5 focus:outline-none"
+              aria-expanded="false"
+            >
+              <span class="font-cormorant text-xl sm:text-2xl font-semibold text-charcoal">
+                Mis hijos nacieron en EE. UU. y prefieren el inglés, ¿podrán disfrutarlo?
+              </span>
+              <span class="faq-icon w-7 h-7 rounded-full border border-gold text-gold flex items-center justify-center shrink-0 transition-transform duration-300">
+                +
+              </span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+              Sí. Podemos entregar el documental con subtítulos profesionales en inglés (o versión bilingüe) para que tus hijos y futuros nietos entiendan cada anécdota y consejo sin perder el valor de escuchar la voz original de sus abuelos.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="bg-creamCard/70 border border-gold/30 rounded-2xl overflow-hidden">
+            <button
+              type="button"
+              class="faq-toggle w-full flex items-center justify-between gap-4 text-left px-6 py-5 focus:outline-none"
+              aria-expanded="false"
+            >
+              <span class="font-cormorant text-xl sm:text-2xl font-semibold text-charcoal">
+                ¿En qué ciudades de Venezuela graban?
+              </span>
+              <span class="faq-icon w-7 h-7 rounded-full border border-gold text-gold flex items-center justify-center shrink-0 transition-transform duration-300">
+                +
+              </span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+              Grabamos de forma presencial en Caracas y alrededores, y coordinamos viajes programados a otras ciudades del país. En nuestra llamada de 45 minutos revisamos la ubicación exacta de tus padres.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. CIERRE EDITORIAL & FOOTER (#161616)                                -->
+    <!-- ===================================================================== -->
+    <section class="bg-charcoal text-bone pt-16 pb-12 sm:pt-24 sm:pb-16 px-4 sm:px-6 border-t border-charcoalBorder">
+      <div class="max-w-3xl mx-auto text-center">
+        <div class="w-16 h-px bg-gold mx-auto mb-8"></div>
+
+        <blockquote class="font-cormorant italic text-2xl sm:text-4xl md:text-[2.6rem] text-bone leading-snug mb-8 sm:mb-10">
+          "El mejor regalo que puedes hacerle a tus hijos no se envuelve: se escucha y se guarda para siempre."
+        </blockquote>
+
+        <!-- Botón Principal Final -->
+        <button
+          type="button"
+          data-scroll-to="#agenda"
+          class="w-full sm:w-auto inline-flex items-center justify-center bg-gold hover:bg-goldLight text-charcoal font-semibold text-sm sm:text-base px-9 py-4 rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5 mb-6"
+        >
+          Agendar mi llamada de 45 minutos
+        </button>
+
+        <!-- Enlace secundario discreto a WhatsApp -->
+        <!-- NOTA: Reemplaza 584120000000 por tu número real de WhatsApp -->
+        <div class="mt-2">
+          <a
+            href="https://wa.me/584120000000?text=Hola%2C%20vi%20la%20p%C3%A1gina%20de%20Casa%20Origen%20y%20quisiera%20hacer%20una%20consulta%20sobre%20el%20documental%20para%20mis%20padres."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 text-xs sm:text-sm text-boneMuted hover:text-gold transition underline underline-offset-4"
+          >
+            <svg class="w-4 h-4 text-gold shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.52 3.48A11.82 11.82 0 0012.04 0C5.5 0 .17 5.33.17 11.87c0 2.09.55 4.13 1.59 5.93L0 24l6.37-1.67a11.84 11.84 0 005.67 1.45h.01c6.54 0 11.87-5.33 11.87-11.87 0-3.17-1.23-6.15-3.4-8.43zM12.05 21.78h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.78.99 1.01-3.68-.24-.38a9.86 9.86 0 01-1.51-5.25c0-5.45 4.44-9.88 9.91-9.88 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 6.99c0 5.45-4.44 9.9-9.88 9.9zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+            </svg>
+            <span>¿Prefieres hacer una pregunta rápida antes de agendar? Escríbeme directo por WhatsApp.</span>
+          </a>
+        </div>
+
+        <!-- Pie de página oficial -->
+        <footer class="mt-16 pt-8 border-t border-charcoalBorder/70 flex flex-col items-center gap-3">
+          <svg class="w-11 h-8 text-gold" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Monograma Casa Origen">
+            <defs>
+              <mask id="co-intertwine-footer">
+                <rect width="120" height="80" fill="white" />
+                <circle cx="64" cy="57" r="4.5" fill="black" />
+              </mask>
+            </defs>
+            <ellipse cx="73" cy="40" rx="23" ry="24" stroke="currentColor" stroke-width="4.5" mask="url(#co-intertwine-footer)" />
+            <path d="M 65 23 A 24 24 0 1 0 65 57" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M 65 19 L 65 27 M 65 53 L 65 61" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
+          </svg>
+          <p class="font-cinzel text-xs tracking-[0.24em] text-bone uppercase">
+            CASA ORIGEN
+          </p>
+          <p class="text-xs text-boneMuted">
+            Una producción de Casa Origen · 2026
+          </p>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA INTERACTIVA (Scroll suave, Agenda 3 pasos, Capítulos y FAQs)   -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Configure aquí su número real de WhatsApp en formato internacional (sin +)
+      const WHATSAPP_NUMBER = '584120000000';
+
+      // 1. Navegación suave hacia #agenda o inicio sin recargar página
+      function initSmoothScroll() {
+        try {
+          document.querySelectorAll('[data-scroll-to]').forEach((btn) => {
+            btn.addEventListener('click', (e) => {
+              e.preventDefault();
+              const targetSelector = btn.getAttribute('data-scroll-to');
+              const targetEl = document.querySelector(targetSelector);
+              if (targetEl) {
+                targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            });
+          });
+
+          document.querySelectorAll('[data-scroll-top="true"]').forEach((link) => {
+            link.addEventListener('click', (e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+          });
+        } catch (err) {
+          console.error('Error inicializando scroll suave:', err);
+        }
+      }
+
+      // 2. Prototipo de Agenda Interactiva en 3 pasos
+      function initBookingWidget() {
+        try {
+          const datesGrid = document.getElementById('dates-grid');
+          const selectedDateLabel = document.getElementById('selected-date-label');
+          const timeBtns = document.querySelectorAll('.time-slot-btn');
+          const timezoneSelect = document.getElementById('timezone-select');
+          const step1 = document.getElementById('booking-step-1');
+          const step2 = document.getElementById('booking-step-2');
+          const step3 = document.getElementById('booking-step-3');
+          const ind1 = document.getElementById('step-indicator-1');
+          const ind2 = document.getElementById('step-indicator-2');
+          const ind3 = document.getElementById('step-indicator-3');
+          const btnToStep2 = document.getElementById('btn-to-step-2');
+          const btnBackStep1 = document.getElementById('btn-back-step-1');
+          const btnResetBooking = document.getElementById('btn-reset-booking');
+          const summaryBanner = document.getElementById('summary-slot-banner');
+          const errorBox = document.getElementById('form-error-box');
+
+          const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+          const monthNames = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+          const availableDates = [];
+          const cursor = new Date();
+          while (availableDates.length < 6) {
+            cursor.setDate(cursor.getDate() + 1);
+            if (cursor.getDay() !== 0) {
+              availableDates.push({
+                dayName: dayNames[cursor.getDay()],
+                dayNum: cursor.getDate(),
+                monthName: monthNames[cursor.getMonth()],
+                fullLabel: `${dayNames[cursor.getDay()]} ${cursor.getDate()} ${monthNames[cursor.getMonth()]}`
+              });
+            }
+          }
+
+          let selectedDate = availableDates[0].fullLabel;
+          let selectedTime = '10:00 AM';
+
+          function renderDates() {
+            datesGrid.innerHTML = '';
+            availableDates.forEach((d) => {
+              const isSelected = d.fullLabel === selectedDate;
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = isSelected
+                ? 'py-3 px-2 rounded-xl border border-gold bg-gold text-charcoal font-semibold text-center transition shadow-sm'
+                : 'py-3 px-2 rounded-xl border border-charcoalBorder bg-charcoal text-boneMuted hover:text-bone hover:border-gold/50 text-center transition';
+              btn.innerHTML = `
+                <span class="block text-[10px] uppercase tracking-wider opacity-80">${d.dayName}</span>
+                <span class="block text-base font-bold leading-tight my-0.5">${d.dayNum}</span>
+                <span class="block text-[10px] uppercase">${d.monthName}</span>
+              `;
+              btn.addEventListener('click', () => {
+                selectedDate = d.fullLabel;
+                selectedDateLabel.textContent = selectedDate;
+                renderDates();
+              });
+              datesGrid.appendChild(btn);
+            });
+            selectedDateLabel.textContent = selectedDate;
+          }
+
+          renderDates();
+
+          timeBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              selectedTime = btn.getAttribute('data-time');
+              timeBtns.forEach((b) => {
+                if (b === btn) {
+                  b.className = 'time-slot-btn py-3 px-3 rounded-xl border border-gold bg-gold/15 text-bone font-medium text-sm transition';
+                } else {
+                  b.className = 'time-slot-btn py-3 px-3 rounded-xl border border-charcoalBorder bg-charcoal text-boneMuted hover:text-bone hover:border-gold/50 text-sm transition';
+                }
+              });
+            });
+          });
+
+          function setStepActive(stepNum) {
+            step1.classList.toggle('hidden', stepNum !== 1);
+            step2.classList.toggle('hidden', stepNum !== 2);
+            step3.classList.toggle('hidden', stepNum !== 3);
+
+            ind1.className = stepNum === 1 ? 'flex items-center gap-2 text-gold font-semibold' : 'flex items-center gap-2 text-boneMuted';
+            ind2.className = stepNum === 2 ? 'flex items-center gap-2 text-gold font-semibold' : 'flex items-center gap-2 text-boneMuted';
+            if (ind3) {
+              ind3.className = stepNum === 3 ? 'hidden sm:flex items-center gap-2 text-gold font-semibold' : 'hidden sm:flex items-center gap-2 text-boneMuted';
+            }
+          }
+
+          btnToStep2.addEventListener('click', () => {
+            summaryBanner.textContent = `${selectedDate} · ${selectedTime} (45 min · ${timezoneSelect.value})`;
+            errorBox.classList.add('hidden');
+            setStepActive(2);
+          });
+
+          btnBackStep1.addEventListener('click', () => {
+            setStepActive(1);
+          });
+
+          step2.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById('input-name').value.trim();
+            const waVal = document.getElementById('input-whatsapp').value.trim();
+            const cityVal = document.getElementById('input-city-age').value.trim();
+            const subsRadio = document.querySelector('input[name="english_subs"]:checked');
+            const subsVal = subsRadio ? subsRadio.value : 'Sí';
+            const specialVal = document.getElementById('input-special-date').value.trim() || 'Por definir en llamada';
+
+            if (!nameVal || !waVal || !cityVal) {
+              errorBox.classList.remove('hidden');
+              return;
+            }
+
+            errorBox.classList.add('hidden');
+            const slotSummary = `${selectedDate} a las ${selectedTime} (${timezoneSelect.value})`;
+
+            document.getElementById('confirm-user-name').textContent = nameVal;
+            document.getElementById('confirm-slot-text').textContent = slotSummary;
+            document.getElementById('confirm-city-text').textContent = cityVal;
+            document.getElementById('confirm-subs-text').textContent = subsVal;
+            document.getElementById('confirm-date-special').textContent = specialVal;
+
+            const waMessage = encodeURIComponent(
+              `Hola Casa Origen, acabo de agendar mi llamada de descubrimiento de 45 minutos:\n` +
+              `• Nombre: ${nameVal}\n` +
+              `• WhatsApp: ${waVal}\n` +
+              `• Horario: ${slotSummary}\n` +
+              `• Padres en Venezuela: ${cityVal}\n` +
+              `• Subtítulos en inglés: ${subsVal}\n` +
+              `• Fecha especial: ${specialVal}`
+            );
+            document.getElementById('whatsapp-confirm-link').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
+
+            setStepActive(3);
+          });
+
+          btnResetBooking.addEventListener('click', () => {
+            setStepActive(1);
+          });
+        } catch (err) {
+          console.error('Error inicializando widget de agenda:', err);
+        }
+      }
+
+      // 3. Explorador interactivo de los 9 Capítulos
+      function initChaptersShowcase() {
+        try {
+          const pills = document.querySelectorAll('.chapter-pill');
+          const previewText = document.getElementById('chapter-preview-text');
+
+          pills.forEach((pill) => {
+            pill.addEventListener('click', () => {
+              previewText.textContent = pill.getAttribute('data-chapter-desc');
+              pills.forEach((p) => {
+                if (p === pill) {
+                  p.className = 'chapter-pill px-3.5 py-2 rounded-full text-xs sm:text-sm border border-gold bg-gold text-charcoal font-semibold transition';
+                } else {
+                  p.className = 'chapter-pill px-3.5 py-2 rounded-full text-xs sm:text-sm border border-charcoalBorder bg-charcoalSoft text-bone hover:border-gold/60 transition';
+                }
+              });
+            });
+          });
+        } catch (err) {
+          console.error('Error inicializando vitrina de capítulos:', err);
+        }
+      }
+
+      // 4. Acordeón de Preguntas Frecuentes
+      function initFaqAccordion() {
+        try {
+          const toggles = document.querySelectorAll('.faq-toggle');
+          toggles.forEach((toggle) => {
+            toggle.addEventListener('click', () => {
+              const content = toggle.nextElementSibling;
+              const icon = toggle.querySelector('.faq-icon');
+              const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+
+              toggles.forEach((other) => {
+                other.setAttribute('aria-expanded', 'false');
+                if (other.nextElementSibling) {
+                  other.nextElementSibling.classList.add('hidden');
+                }
+                const otherIcon = other.querySelector('.faq-icon');
+                if (otherIcon) {
+                  otherIcon.classList.remove('rotate-45');
+                }
+              });
+
+              if (!isOpen) {
+                toggle.setAttribute('aria-expanded', 'true');
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-45');
+              }
+            });
+          });
+        } catch (err) {
+          console.error('Error inicializando acordeón FAQ:', err);
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', () => {
+        initSmoothScroll();
+        initBookingWidget();
+        initChaptersShowcase();
+        initFaqAccordion();
+      });
+    })();
+  </script>
+</body>
+</html>
