@@ -68,15 +68,12 @@
       <a href="#" data-scroll-top="true" class="flex items-center gap-3 group focus:outline-none">
         <svg class="w-10 h-7 sm:w-12 sm:h-8 text-gold transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Monograma Casa Origen">
           <defs>
-            <!-- Máscara para crear el entrelazado limpio entre la C y la O en cualquier fondo -->
             <mask id="co-intertwine-header">
               <rect width="120" height="80" fill="white" />
               <circle cx="64" cy="57" r="4.5" fill="black" />
             </mask>
           </defs>
-          <!-- Letra O clásica -->
           <ellipse cx="73" cy="40" rx="23" ry="24" stroke="currentColor" stroke-width="4.5" mask="url(#co-intertwine-header)" />
-          <!-- Letra C clásica con remates serif -->
           <path d="M 65 23 A 24 24 0 1 0 65 57" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" />
           <path d="M 65 19 L 65 27 M 65 53 L 65 61" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" />
         </svg>
@@ -90,7 +87,7 @@
         </div>
       </a>
 
-      <!-- Botón sutil hacia la agenda -->
+      <!-- Botón sutil hacia la agenda incrustada -->
       <button
         type="button"
         data-scroll-to="#agenda"
@@ -132,7 +129,7 @@
           <wistia-player media-id="bztaz31yxz"></wistia-player>
         </div>
 
-        <!-- Botón Principal CTA -->
+        <!-- Botón Principal CTA hacia #agenda -->
         <div class="flex flex-col items-center">
           <button
             type="button"
@@ -154,7 +151,7 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 3. SECCIÓN DE AGENDA DIRECTA (#agenda)                                -->
+    <!-- 3. SECCIÓN DE AGENDA DIRECTA (#agenda) — GOOGLE CALENDAR INCRUSTADO   -->
     <!-- ===================================================================== -->
     <section id="agenda" class="bg-charcoal py-12 sm:py-20 px-4 sm:px-6 border-t border-charcoalBorder/70">
       <div class="max-w-4xl mx-auto">
@@ -171,251 +168,32 @@
           </p>
         </div>
 
-        <!-- ================================================================= -->
-        <!-- WIDGET DE AGENDAMIENTO INTERACTIVO                                -->
-        <!-- NOTA PARA PRODUCCIÓN: Si utilizas Calendly o Cal.com, puedes      -->
-        <!-- pegar tu código embed justo dentro de este contenedor <div card>  -->
-        <!-- ================================================================= -->
-        <div class="bg-charcoalSoft border border-gold/25 rounded-2xl p-5 sm:p-8 shadow-2xl">
-          <!-- Indicador de pasos del agendamiento -->
-          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-charcoalBorder pb-4 mb-6 text-xs sm:text-sm">
-            <div class="flex items-center gap-2 sm:gap-6">
-              <div id="step-indicator-1" class="flex items-center gap-2 text-gold font-semibold">
-                <span class="w-6 h-6 rounded-full bg-gold text-charcoal flex items-center justify-center text-xs font-bold">1</span>
-                <span>Fecha y Hora</span>
-              </div>
-              <span class="text-charcoalBorder">/</span>
-              <div id="step-indicator-2" class="flex items-center gap-2 text-boneMuted">
-                <span class="w-6 h-6 rounded-full border border-charcoalBorder flex items-center justify-center text-xs">2</span>
-                <span>Sobre tu familia</span>
-              </div>
-              <span class="text-charcoalBorder hidden sm:inline">/</span>
-              <div id="step-indicator-3" class="hidden sm:flex items-center gap-2 text-boneMuted">
-                <span class="w-6 h-6 rounded-full border border-charcoalBorder flex items-center justify-center text-xs">3</span>
-                <span>Confirmación</span>
-              </div>
-            </div>
-            <span class="inline-flex items-center text-[11px] text-gold/95 bg-charcoal px-3 py-1.5 rounded-full border border-gold/25 font-medium">
-              Duración: 45 minutos · Zoom o WhatsApp Video
-            </span>
-          </div>
-
-          <!-- PASO 1: Selección de Fecha, Zona Horaria de EE. UU. y Horario -->
-          <div id="booking-step-1" class="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8">
-            <!-- Columna izquierda: Zona horaria y días disponibles -->
-            <div class="md:col-span-7 flex flex-col justify-between">
-              <div>
-                <label for="timezone-select" class="block text-xs uppercase tracking-wider text-gold font-semibold mb-2">
-                  Tu zona horaria en EE. UU.
-                </label>
-                <select
-                  id="timezone-select"
-                  class="w-full bg-charcoal border border-charcoalBorder focus:border-gold rounded-xl px-4 py-3 text-sm text-bone focus:outline-none transition mb-6"
-                >
-                  <option value="EST (Miami / Nueva York / Orlando)">Miami / Orlando / Nueva York (EST)</option>
-                  <option value="CST (Houston / Dallas / Chicago)">Houston / Dallas / Chicago (CST)</option>
-                  <option value="PST (Los Ángeles / San Francisco)">Los Ángeles / Seattle (PST)</option>
-                </select>
-
-                <p class="text-xs uppercase tracking-wider text-gold font-semibold mb-3">
-                  Selecciona un día disponible
-                </p>
-                <div id="dates-grid" class="grid grid-cols-3 sm:grid-cols-3 gap-2.5">
-                  <!-- Generado dinámicamente por JS con fechas reales próximas -->
-                </div>
-              </div>
-
-              <p id="caracas-time-note" class="text-xs text-boneMuted mt-5 bg-charcoal/70 p-3 rounded-xl border border-charcoalBorder/80">
-                Todos los horarios se muestran en tu hora local seleccionada.
-              </p>
-            </div>
-
-            <!-- Columna derecha: Bloques de 45 minutos -->
-            <div class="md:col-span-5 flex flex-col justify-between border-t md:border-t-0 md:border-l border-charcoalBorder pt-5 md:pt-0 md:pl-7">
-              <div>
-                <p class="text-xs uppercase tracking-wider text-gold font-semibold mb-3">
-                  Horarios disponibles (<span id="selected-date-label">Mañana</span>)
-                </p>
-                <div id="times-grid" class="grid grid-cols-2 gap-2.5">
-                  <!-- Botones de hora (intervalos para sesiones de 45 minutos) -->
-                  <button type="button" data-time="10:00 AM" class="time-slot-btn py-3 px-3 rounded-xl border border-gold bg-gold/15 text-bone font-medium text-sm transition hover:border-gold">
-                    10:00 AM
-                  </button>
-                  <button type="button" data-time="11:00 AM" class="time-slot-btn py-3 px-3 rounded-xl border border-charcoalBorder bg-charcoal text-boneMuted hover:text-bone hover:border-gold/50 text-sm transition">
-                    11:00 AM
-                  </button>
-                  <button type="button" data-time="2:00 PM" class="time-slot-btn py-3 px-3 rounded-xl border border-charcoalBorder bg-charcoal text-boneMuted hover:text-bone hover:border-gold/50 text-sm transition">
-                    2:00 PM
-                  </button>
-                  <button type="button" data-time="3:00 PM" class="time-slot-btn py-3 px-3 rounded-xl border border-charcoalBorder bg-charcoal text-boneMuted hover:text-bone hover:border-gold/50 text-sm transition">
-                    3:00 PM
-                  </button>
-                  <button type="button" data-time="5:00 PM" class="time-slot-btn py-3 px-3 rounded-xl border border-charcoalBorder bg-charcoal text-boneMuted hover:text-bone hover:border-gold/50 text-sm transition">
-                    5:00 PM
-                  </button>
-                  <button type="button" data-time="6:30 PM" class="time-slot-btn py-3 px-3 rounded-xl border border-charcoalBorder bg-charcoal text-boneMuted hover:text-bone hover:border-gold/50 text-sm transition">
-                    6:30 PM
-                  </button>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                id="btn-to-step-2"
-                class="mt-6 w-full bg-gold hover:bg-goldLight text-charcoal font-semibold py-3.5 px-6 rounded-xl transition duration-300 shadow-md"
-              >
-                Continuar con este horario →
-              </button>
-            </div>
-          </div>
-
-          <!-- PASO 2: Las 4 Preguntas Filtro Exactas -->
-          <form id="booking-step-2" class="hidden space-y-5" novalidate>
-            <div class="flex flex-wrap items-center justify-between gap-2 bg-charcoal px-4 py-3 rounded-xl border border-charcoalBorder text-xs sm:text-sm">
-              <span class="text-bone">
-                Horario elegido: <strong id="summary-slot-banner" class="text-gold font-semibold"></strong>
-              </span>
-              <button type="button" id="btn-back-step-1" class="text-gold hover:underline text-xs font-medium">
-                Cambiar día u hora
-              </button>
-            </div>
-
-            <!-- Mensaje de validación amigable (sin alert) -->
-            <div id="form-error-box" class="hidden bg-red-950/60 border border-red-400/40 text-bone text-xs sm:text-sm px-4 py-3 rounded-xl">
-              Por favor completa tu nombre, número de WhatsApp y la ciudad de tus padres para confirmar la llamada.
-            </div>
-
-            <!-- Pregunta 1 -->
-            <div>
-              <label class="block text-sm font-medium text-bone mb-2">
-                1. Nombre completo y número de WhatsApp <span class="text-gold">*</span>
-              </label>
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  id="input-name"
-                  required
-                  placeholder="Tu nombre y apellido"
-                  class="w-full bg-charcoal border border-charcoalBorder focus:border-gold rounded-xl px-4 py-3 text-sm text-bone placeholder-boneMuted/50 focus:outline-none"
-                />
-                <input
-                  type="tel"
-                  id="input-whatsapp"
-                  required
-                  placeholder="WhatsApp (ej. +1 305 555 0192)"
-                  class="w-full bg-charcoal border border-charcoalBorder focus:border-gold rounded-xl px-4 py-3 text-sm text-bone placeholder-boneMuted/50 focus:outline-none"
-                />
-              </div>
-            </div>
-
-            <!-- Pregunta 2 -->
-            <div>
-              <label for="input-city-age" class="block text-sm font-medium text-bone mb-2">
-                2. ¿En qué ciudad de Venezuela viven tus padres y qué edad tienen aproximadamente? <span class="text-gold">*</span>
-              </label>
-              <input
-                type="text"
-                id="input-city-age"
-                required
-                placeholder="Ej. Caracas, mi mamá tiene 74 años y mi papá 78"
-                class="w-full bg-charcoal border border-charcoalBorder focus:border-gold rounded-xl px-4 py-3 text-sm text-bone placeholder-boneMuted/50 focus:outline-none"
-              />
-            </div>
-
-            <!-- Pregunta 3 -->
-            <div>
-              <label class="block text-sm font-medium text-bone mb-2">
-                3. ¿Tienes hijos o familiares en EE. UU. para quienes serían útiles los subtítulos en inglés?
-              </label>
-              <div class="grid grid-cols-3 gap-3">
-                <label class="cursor-pointer">
-                  <input type="radio" name="english_subs" value="Sí" checked class="peer sr-only" />
-                  <div class="text-center py-2.5 px-3 rounded-xl border border-charcoalBorder bg-charcoal text-sm text-boneMuted peer-checked:border-gold peer-checked:bg-gold/15 peer-checked:text-bone peer-checked:font-semibold transition">
-                    Sí
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="english_subs" value="No" class="peer sr-only" />
-                  <div class="text-center py-2.5 px-3 rounded-xl border border-charcoalBorder bg-charcoal text-sm text-boneMuted peer-checked:border-gold peer-checked:bg-gold/15 peer-checked:text-bone peer-checked:font-semibold transition">
-                    No
-                  </div>
-                </label>
-                <label class="cursor-pointer">
-                  <input type="radio" name="english_subs" value="Quizás" class="peer sr-only" />
-                  <div class="text-center py-2.5 px-3 rounded-xl border border-charcoalBorder bg-charcoal text-sm text-boneMuted peer-checked:border-gold peer-checked:bg-gold/15 peer-checked:text-bone peer-checked:font-semibold transition">
-                    Quizás
-                  </div>
-                </label>
-              </div>
-            </div>
-
-            <!-- Pregunta 4 -->
-            <div>
-              <label for="input-special-date" class="block text-sm font-medium text-bone mb-2">
-                4. ¿Hay alguna fecha especial en mente para tener el documental listo (cumpleaños, Día de la Madre/Padre, Navidad)?
-              </label>
-              <input
-                type="text"
-                id="input-special-date"
-                placeholder="Ej. Cumpleaños 75 en agosto / Navidad / Sin fecha específica"
-                class="w-full bg-charcoal border border-charcoalBorder focus:border-gold rounded-xl px-4 py-3 text-sm text-bone placeholder-boneMuted/50 focus:outline-none"
-              />
-            </div>
-
-            <div class="pt-2">
-              <button
-                type="submit"
-                class="w-full bg-gold hover:bg-goldLight text-charcoal font-semibold py-4 px-6 rounded-xl transition duration-300 shadow-lg text-sm sm:text-base"
-              >
-                Confirmar llamada de descubrimiento (45 min)
-              </button>
-            </div>
-          </form>
-
-          <!-- PASO 3: Estado de Confirmación con enlace a WhatsApp -->
-          <div id="booking-step-3" class="hidden text-center py-4 sm:py-6 max-w-xl mx-auto">
-            <div class="w-14 h-14 rounded-full bg-gold/20 border border-gold text-gold flex items-center justify-center mx-auto mb-4">
-              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
-            <p class="text-xs uppercase tracking-[0.22em] text-gold font-semibold mb-1">
-              RESERVA LISTA
-            </p>
-            <h3 class="font-cormorant text-3xl sm:text-4xl text-bone mb-3">
-              ¡Gracias, <span id="confirm-user-name"></span>!
-            </h3>
-            <p class="text-sm text-boneMuted leading-relaxed mb-5">
-              Hemos registrado tu <strong class="text-bone">llamada de descubrimiento de 45 minutos</strong> para el <strong id="confirm-slot-text" class="text-bone"></strong>. Haz clic abajo para recibir el enlace de la reunión directamente en tu WhatsApp.
-            </p>
-
-            <div class="bg-charcoal border border-charcoalBorder rounded-xl p-4 text-left text-xs sm:text-sm text-boneMuted space-y-1.5 mb-6">
-              <p><strong class="text-bone">Padres en Venezuela:</strong> <span id="confirm-city-text"></span></p>
-              <p><strong class="text-bone">Subtítulos en inglés:</strong> <span id="confirm-subs-text"></span></p>
-              <p><strong class="text-bone">Fecha especial:</strong> <span id="confirm-date-special"></span></p>
-            </div>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <!-- Reemplazar el número 584120000000 en JS por tu número real de WhatsApp -->
-              <a
-                id="whatsapp-confirm-link"
-                href="https://wa.me/584120000000"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold hover:bg-goldLight text-charcoal font-semibold px-6 py-3.5 rounded-xl transition shadow-md text-sm"
-              >
-                <span>Confirmar recepción por WhatsApp</span>
-              </a>
-              <button
-                type="button"
-                id="btn-reset-booking"
-                class="w-full sm:w-auto text-xs text-boneMuted hover:text-bone underline py-2 px-4"
-              >
-                Editar información
-              </button>
-            </div>
-          </div>
+        <!-- Contenedor del iframe de Google Calendar -->
+        <div class="bg-white border border-gold/40 rounded-2xl overflow-hidden shadow-2xl">
+          <!-- Google Calendar Appointment Scheduling begin -->
+          <iframe
+            src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ1bQ3Y0URc5a4i-kBE0-xgYPwHL9nvvRo7xfMG2_Gb6Xonk8yaexRvBWsimtV_-3OlfiZP9K3CM?gv=true"
+            title="Agendar llamada con Casa Origen"
+            style="border: 0"
+            width="100%"
+            height="680"
+            frameborder="0"
+          ></iframe>
+          <!-- end Google Calendar Appointment Scheduling -->
         </div>
+
+        <!-- Enlace de respaldo discreto debajo del calendario -->
+        <p class="text-center text-xs text-boneMuted mt-4">
+          ¿Problemas para ver el calendario?
+          <a
+            href="https://calendar.app.google/jYNMdck8N8c39fEm9"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-gold hover:text-goldLight underline underline-offset-4 ml-1"
+          >
+            Ábrelo directamente en una pestaña nueva
+          </a>
+        </p>
       </div>
     </section>
 
@@ -548,7 +326,6 @@
           <!-- =============================================================== -->
           <div class="relative bg-charcoalSoft border border-gold/35 rounded-2xl p-4 shadow-2xl">
             <div class="aspect-[4/5] rounded-xl bg-[radial-gradient(circle_at_top,#2D251E_0%,#171412_100%)] border border-charcoalBorder flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
-              <!-- Ilustración editorial minimalista de álbum y cámara -->
               <svg class="w-16 h-16 text-gold/80 mb-4" fill="none" stroke="currentColor" stroke-width="1.3" viewBox="0 0 48 48" aria-hidden="true">
                 <rect x="8" y="12" width="32" height="24" rx="3" />
                 <circle cx="24" cy="24" r="6.5" />
@@ -699,7 +476,7 @@
           "El mejor regalo que puedes hacerle a tus hijos no se envuelve: se escucha y se guarda para siempre."
         </blockquote>
 
-        <!-- Botón Principal Final -->
+        <!-- Botón Principal Final hacia #agenda -->
         <button
           type="button"
           data-scroll-to="#agenda"
@@ -749,14 +526,11 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- LÓGICA INTERACTIVA (Scroll suave, Agenda 3 pasos, Capítulos y FAQs)   -->
+  <!-- LÓGICA INTERACTIVA (Scroll suave, Capítulos y FAQs)                   -->
   <!-- ===================================================================== -->
   <script>
     (function () {
       'use strict';
-
-      // Configure aquí su número real de WhatsApp en formato internacional (sin +)
-      const WHATSAPP_NUMBER = '584120000000';
 
       // 1. Navegación suave hacia #agenda o inicio sin recargar página
       function initSmoothScroll() {
@@ -783,152 +557,7 @@
         }
       }
 
-      // 2. Prototipo de Agenda Interactiva en 3 pasos
-      function initBookingWidget() {
-        try {
-          const datesGrid = document.getElementById('dates-grid');
-          const selectedDateLabel = document.getElementById('selected-date-label');
-          const timeBtns = document.querySelectorAll('.time-slot-btn');
-          const timezoneSelect = document.getElementById('timezone-select');
-          const step1 = document.getElementById('booking-step-1');
-          const step2 = document.getElementById('booking-step-2');
-          const step3 = document.getElementById('booking-step-3');
-          const ind1 = document.getElementById('step-indicator-1');
-          const ind2 = document.getElementById('step-indicator-2');
-          const ind3 = document.getElementById('step-indicator-3');
-          const btnToStep2 = document.getElementById('btn-to-step-2');
-          const btnBackStep1 = document.getElementById('btn-back-step-1');
-          const btnResetBooking = document.getElementById('btn-reset-booking');
-          const summaryBanner = document.getElementById('summary-slot-banner');
-          const errorBox = document.getElementById('form-error-box');
-
-          const dayNames = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
-          const monthNames = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
-
-          const availableDates = [];
-          const cursor = new Date();
-          while (availableDates.length < 6) {
-            cursor.setDate(cursor.getDate() + 1);
-            if (cursor.getDay() !== 0) {
-              availableDates.push({
-                dayName: dayNames[cursor.getDay()],
-                dayNum: cursor.getDate(),
-                monthName: monthNames[cursor.getMonth()],
-                fullLabel: `${dayNames[cursor.getDay()]} ${cursor.getDate()} ${monthNames[cursor.getMonth()]}`
-              });
-            }
-          }
-
-          let selectedDate = availableDates[0].fullLabel;
-          let selectedTime = '10:00 AM';
-
-          function renderDates() {
-            datesGrid.innerHTML = '';
-            availableDates.forEach((d) => {
-              const isSelected = d.fullLabel === selectedDate;
-              const btn = document.createElement('button');
-              btn.type = 'button';
-              btn.className = isSelected
-                ? 'py-3 px-2 rounded-xl border border-gold bg-gold text-charcoal font-semibold text-center transition shadow-sm'
-                : 'py-3 px-2 rounded-xl border border-charcoalBorder bg-charcoal text-boneMuted hover:text-bone hover:border-gold/50 text-center transition';
-              btn.innerHTML = `
-                <span class="block text-[10px] uppercase tracking-wider opacity-80">${d.dayName}</span>
-                <span class="block text-base font-bold leading-tight my-0.5">${d.dayNum}</span>
-                <span class="block text-[10px] uppercase">${d.monthName}</span>
-              `;
-              btn.addEventListener('click', () => {
-                selectedDate = d.fullLabel;
-                selectedDateLabel.textContent = selectedDate;
-                renderDates();
-              });
-              datesGrid.appendChild(btn);
-            });
-            selectedDateLabel.textContent = selectedDate;
-          }
-
-          renderDates();
-
-          timeBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-              selectedTime = btn.getAttribute('data-time');
-              timeBtns.forEach((b) => {
-                if (b === btn) {
-                  b.className = 'time-slot-btn py-3 px-3 rounded-xl border border-gold bg-gold/15 text-bone font-medium text-sm transition';
-                } else {
-                  b.className = 'time-slot-btn py-3 px-3 rounded-xl border border-charcoalBorder bg-charcoal text-boneMuted hover:text-bone hover:border-gold/50 text-sm transition';
-                }
-              });
-            });
-          });
-
-          function setStepActive(stepNum) {
-            step1.classList.toggle('hidden', stepNum !== 1);
-            step2.classList.toggle('hidden', stepNum !== 2);
-            step3.classList.toggle('hidden', stepNum !== 3);
-
-            ind1.className = stepNum === 1 ? 'flex items-center gap-2 text-gold font-semibold' : 'flex items-center gap-2 text-boneMuted';
-            ind2.className = stepNum === 2 ? 'flex items-center gap-2 text-gold font-semibold' : 'flex items-center gap-2 text-boneMuted';
-            if (ind3) {
-              ind3.className = stepNum === 3 ? 'hidden sm:flex items-center gap-2 text-gold font-semibold' : 'hidden sm:flex items-center gap-2 text-boneMuted';
-            }
-          }
-
-          btnToStep2.addEventListener('click', () => {
-            summaryBanner.textContent = `${selectedDate} · ${selectedTime} (45 min · ${timezoneSelect.value})`;
-            errorBox.classList.add('hidden');
-            setStepActive(2);
-          });
-
-          btnBackStep1.addEventListener('click', () => {
-            setStepActive(1);
-          });
-
-          step2.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const nameVal = document.getElementById('input-name').value.trim();
-            const waVal = document.getElementById('input-whatsapp').value.trim();
-            const cityVal = document.getElementById('input-city-age').value.trim();
-            const subsRadio = document.querySelector('input[name="english_subs"]:checked');
-            const subsVal = subsRadio ? subsRadio.value : 'Sí';
-            const specialVal = document.getElementById('input-special-date').value.trim() || 'Por definir en llamada';
-
-            if (!nameVal || !waVal || !cityVal) {
-              errorBox.classList.remove('hidden');
-              return;
-            }
-
-            errorBox.classList.add('hidden');
-            const slotSummary = `${selectedDate} a las ${selectedTime} (${timezoneSelect.value})`;
-
-            document.getElementById('confirm-user-name').textContent = nameVal;
-            document.getElementById('confirm-slot-text').textContent = slotSummary;
-            document.getElementById('confirm-city-text').textContent = cityVal;
-            document.getElementById('confirm-subs-text').textContent = subsVal;
-            document.getElementById('confirm-date-special').textContent = specialVal;
-
-            const waMessage = encodeURIComponent(
-              `Hola Casa Origen, acabo de agendar mi llamada de descubrimiento de 45 minutos:\n` +
-              `• Nombre: ${nameVal}\n` +
-              `• WhatsApp: ${waVal}\n` +
-              `• Horario: ${slotSummary}\n` +
-              `• Padres en Venezuela: ${cityVal}\n` +
-              `• Subtítulos en inglés: ${subsVal}\n` +
-              `• Fecha especial: ${specialVal}`
-            );
-            document.getElementById('whatsapp-confirm-link').href = `https://wa.me/${WHATSAPP_NUMBER}?text=${waMessage}`;
-
-            setStepActive(3);
-          });
-
-          btnResetBooking.addEventListener('click', () => {
-            setStepActive(1);
-          });
-        } catch (err) {
-          console.error('Error inicializando widget de agenda:', err);
-        }
-      }
-
-      // 3. Explorador interactivo de los 9 Capítulos
+      // 2. Explorador interactivo de los 9 Capítulos
       function initChaptersShowcase() {
         try {
           const pills = document.querySelectorAll('.chapter-pill');
@@ -951,7 +580,7 @@
         }
       }
 
-      // 4. Acordeón de Preguntas Frecuentes
+      // 3. Acordeón de Preguntas Frecuentes
       function initFaqAccordion() {
         try {
           const toggles = document.querySelectorAll('.faq-toggle');
@@ -986,7 +615,6 @@
 
       window.addEventListener('DOMContentLoaded', () => {
         initSmoothScroll();
-        initBookingWidget();
         initChaptersShowcase();
         initFaqAccordion();
       });
