@@ -114,128 +114,17 @@
         </p>
 
         <!-- ================================================================= -->
-        <!-- REPRODUCTOR DE VIDEO ABIERTO 16:9 (VSL / DEMO INTERACTIVA)        -->
-        <!-- NOTA PARA PRODUCCIÓN: Cuando tengas tu video final en Vimeo o     -->
-        <!-- YouTube, reemplaza el interior de #vsl-wrapper por tu <iframe>    -->
+        <!-- REPRODUCTOR DE VIDEO BUNNY STREAM 16:9 (VSL)                      -->
         <!-- ================================================================= -->
         <div id="vsl-wrapper" class="relative w-full max-w-3xl mx-auto aspect-video rounded-2xl overflow-hidden border border-gold/30 shadow-2xl bg-charcoalSoft mb-7 sm:mb-9">
-
-          <!-- ESTADO 1: Portada Cinematográfica (Thumbnail inicial) -->
-          <div id="vsl-thumbnail" class="absolute inset-0 flex flex-col items-center justify-between p-5 sm:p-10 bg-[radial-gradient(circle_at_center,#29221C_0%,#141210_100%)] cursor-pointer group" role="button" tabindex="0" aria-label="Reproducir presentación documental de 3 minutos">
-            <!-- Marco interior editorial -->
-            <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-gold/20 rounded-xl"></div>
-
-            <!-- Insignia superior -->
-            <div class="relative z-10 inline-flex items-center gap-2 bg-charcoal/80 backdrop-blur-sm border border-gold/30 rounded-full px-3.5 py-1.5">
-              <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
-              <span class="text-[11px] sm:text-xs tracking-wider text-bone font-medium">
-                Mira cómo funciona en 3 minutos
-              </span>
-            </div>
-
-            <!-- Centro: Vista previa de Capítulo + Botón Play en Oro Envejecido -->
-            <div class="relative z-10 flex flex-col items-center my-auto">
-              <span class="text-[10px] sm:text-xs tracking-[0.28em] text-gold uppercase mb-1.5">
-                CAPÍTULO I
-              </span>
-              <div class="w-16 sm:w-24 h-px bg-gold/40 mb-2.5"></div>
-              <p class="font-cormorant italic text-2xl sm:text-4xl text-bone mb-4 sm:mb-6">
-                Infancia en El Tigre
-              </p>
-
-              <!-- Botón Play interactivo -->
-              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gold text-charcoal flex items-center justify-center shadow-xl transition-all duration-300 group-hover:scale-110 group-hover:bg-goldLight">
-                <svg class="w-7 h-7 sm:w-8 sm:h-8 ml-1" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M8 5.14v14l11-7-11-7z" />
-                </svg>
-              </div>
-            </div>
-
-            <!-- Pie de portada con indicador de subtítulos bilingües -->
-            <div class="relative z-10 w-full flex items-center justify-between text-[10px] sm:text-xs text-boneMuted px-2">
-              <span class="font-cinzel tracking-[0.22em] text-gold/80">CASA ORIGEN</span>
-              <span class="inline-flex items-center gap-1.5 bg-charcoal/70 px-2.5 py-1 rounded-md border border-charcoalBorder">
-                <span>CC</span>
-                <span class="text-gold">·</span>
-                <span>Español / English Subtitles</span>
-              </span>
-            </div>
-          </div>
-
-          <!-- ESTADO 2: Demo Interactiva de Reproductor Documental con Toggle ES/EN -->
-          <div id="vsl-active-player" class="hidden absolute inset-0 flex flex-col justify-between bg-[#12100E] p-4 sm:p-7 text-left select-none">
-            <!-- Barra superior del reproductor: Capítulos de muestra y selector de subtítulos -->
-            <div class="relative z-20 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto max-w-full pb-1 sm:pb-0">
-                <button type="button" data-scene="0" class="vsl-scene-btn text-[10px] sm:text-xs px-2.5 py-1 rounded-full border border-gold bg-gold text-charcoal font-semibold transition">
-                  1. El Reloj
-                </button>
-                <button type="button" data-scene="1" class="vsl-scene-btn text-[10px] sm:text-xs px-2.5 py-1 rounded-full border border-charcoalBorder bg-charcoal/80 text-boneMuted hover:text-bone transition">
-                  2. Cap. I: El Tigre
-                </button>
-                <button type="button" data-scene="2" class="vsl-scene-btn text-[10px] sm:text-xs px-2.5 py-1 rounded-full border border-charcoalBorder bg-charcoal/80 text-boneMuted hover:text-bone transition">
-                  3. En Casa
-                </button>
-                <button type="button" data-scene="3" class="vsl-scene-btn text-[10px] sm:text-xs px-2.5 py-1 rounded-full border border-charcoalBorder bg-charcoal/80 text-boneMuted hover:text-bone transition">
-                  4. 5 Generaciones
-                </button>
-              </div>
-
-              <!-- Selector interactivo de subtítulos ES / EN / Bilingüe -->
-              <div class="inline-flex items-center rounded-full bg-charcoal/90 border border-gold/40 p-0.5 text-[10px] sm:text-xs">
-                <button type="button" data-sub-lang="en" class="vsl-sub-btn px-2.5 py-1 rounded-full bg-gold text-charcoal font-semibold transition">
-                  Sub: EN
-                </button>
-                <button type="button" data-sub-lang="es" class="vsl-sub-btn px-2.5 py-1 rounded-full text-boneMuted hover:text-bone transition">
-                  ES
-                </button>
-                <button type="button" data-sub-lang="both" class="vsl-sub-btn px-2.5 py-1 rounded-full text-boneMuted hover:text-bone transition">
-                  ES+EN
-                </button>
-              </div>
-            </div>
-
-            <!-- Escena central animada -->
-            <div class="relative z-10 my-auto text-center px-2 sm:px-8">
-              <p id="vsl-scene-kicker" class="text-[10px] sm:text-xs tracking-[0.26em] text-gold uppercase mb-2">
-                APERTURA DOCUMENTAL · 00:18
-              </p>
-              <h3 id="vsl-scene-visual" class="font-cormorant italic text-xl sm:text-3xl md:text-4xl text-bone leading-snug mb-3 sm:mb-5">
-                Primer plano cálido junto a la ventana, sosteniendo una taza de café...
-              </h3>
-
-              <!-- Caja de subtítulos cinematográficos -->
-              <div class="max-w-xl mx-auto pt-2">
-                <p id="vsl-subtitle-es" class="text-xs sm:text-base text-bone font-medium drop-shadow-md leading-relaxed">
-                  “Últimamente siento que se me van olvidando las cositas… por eso qué bendición dejarles esto contado por mí.”
-                </p>
-                <p id="vsl-subtitle-en" class="text-xs sm:text-sm text-goldLight italic mt-1 drop-shadow-md leading-relaxed">
-                  “Lately I feel little details are slipping away… what a blessing to leave this told in my own voice.”
-                </p>
-              </div>
-            </div>
-
-            <!-- Controles inferiores y barra de progreso -->
-            <div class="relative z-20 flex flex-col gap-2">
-              <div class="w-full h-1.5 bg-charcoalBorder rounded-full overflow-hidden">
-                <div id="vsl-progress-bar" class="h-full bg-gold transition-all duration-300 w-1/4"></div>
-              </div>
-              <div class="flex items-center justify-between text-[11px] text-boneMuted">
-                <div class="flex items-center gap-3">
-                  <button type="button" id="vsl-play-pause" class="text-gold hover:text-goldLight font-medium flex items-center gap-1">
-                    <span id="vsl-play-label">Pausar demo</span>
-                  </button>
-                  <span id="vsl-timecode">00:42 / 03:00</span>
-                </div>
-                <span class="text-[10px] text-boneMuted/70 hidden sm:inline">
-                  Vista previa de estructura VSL · Reemplazable por Vimeo/YouTube
-                </span>
-                <button type="button" id="vsl-close-demo" class="text-boneMuted hover:text-bone underline">
-                  Ver portada
-                </button>
-              </div>
-            </div>
-          </div>
+          <iframe
+            src="https://iframe.mediadelivery.net/embed/841411/449c63aa-29e8-4cc0-a499-3f7b462e4eb3?autoplay=false&loop=false&muted=false&preload=true&responsive=true"
+            title="Presentación Casa Origen"
+            loading="lazy"
+            class="absolute inset-0 w-full h-full border-0"
+            allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;"
+            allowfullscreen="true"
+          ></iframe>
         </div>
 
         <!-- Botón Principal CTA -->
@@ -855,7 +744,7 @@
   </main>
 
   <!-- ===================================================================== -->
-  <!-- LÓGICA INTERACTIVA (Scroll suave, Demo VSL, Agenda 3 pasos y FAQs)    -->
+  <!-- LÓGICA INTERACTIVA (Scroll suave, Agenda 3 pasos, Capítulos y FAQs)   -->
   <!-- ===================================================================== -->
   <script>
     (function () {
@@ -889,173 +778,7 @@
         }
       }
 
-      // 2. Reproductor Demo VSL con cambio de escenas y subtítulos ES / EN / Bilingüe
-      function initVslPlayer() {
-        try {
-          const thumbnail = document.getElementById('vsl-thumbnail');
-          const activePlayer = document.getElementById('vsl-active-player');
-          const closeBtn = document.getElementById('vsl-close-demo');
-          const playPauseBtn = document.getElementById('vsl-play-pause');
-          const playLabel = document.getElementById('vsl-play-label');
-          const kickerEl = document.getElementById('vsl-scene-kicker');
-          const visualEl = document.getElementById('vsl-scene-visual');
-          const subEsEl = document.getElementById('vsl-subtitle-es');
-          const subEnEl = document.getElementById('vsl-subtitle-en');
-          const progressBar = document.getElementById('vsl-progress-bar');
-          const timecodeEl = document.getElementById('vsl-timecode');
-          const sceneBtns = document.querySelectorAll('.vsl-scene-btn');
-          const subBtns = document.querySelectorAll('.vsl-sub-btn');
-
-          const scenes = [
-            {
-              kicker: 'APERTURA DOCUMENTAL · 00:18',
-              visual: 'Primer plano cálido junto a la ventana, sosteniendo una taza de café...',
-              es: '“Últimamente siento que se me van olvidando las cositas… por eso qué bendición dejarles esto contado por mí.”',
-              en: '“Lately I feel little details are slipping away… what a blessing to leave this told in my own voice.”',
-              progress: '25%',
-              time: '00:42 / 03:00'
-            },
-            {
-              kicker: 'CAPÍTULO I — INFANCIA EN EL TIGRE · 01:05',
-              visual: 'Fotografía antigua en blanco y negro cobra vida con movimiento suave...',
-              es: '“Éramos muy humildes en El Tigre, pero en aquella mesa jamás faltó el café recién colado ni la risa de papá.”',
-              en: '“We had very little in El Tigre, yet freshly brewed coffee and my father’s laughter were never missing at our table.”',
-              progress: '52%',
-              time: '01:34 / 03:00'
-            },
-            {
-              kicker: 'NUESTRO MÉTODO EN VENEZUELA · 01:55',
-              visual: 'Dos sesiones relajadas en su sala, mirando álbumes familiares sin prisa...',
-              es: '“Tú coordinas todo desde Estados Unidos; nosotros entramos a casa de tus papás con respeto, calidez y total confianza.”',
-              en: '“You coordinate everything from the US; we visit your parents’ home with warmth, patience, and complete trust.”',
-              progress: '78%',
-              time: '02:20 / 03:00'
-            },
-            {
-              kicker: 'CAPÍTULO IX — LEGADO A 5 GENERACIONES · 02:45',
-              visual: 'Mirando directamente al lente, hablándole a sus nietos y bisnietos...',
-              es: '“Nunca olviden de dónde vienen. Aunque hayan crecido lejos, esta familia siempre será su casa.”',
-              en: '“Never forget where you come from. Even if you grew up far away, this family will always be your home.”',
-              progress: '100%',
-              time: '02:56 / 03:00'
-            }
-          ];
-
-          let currentScene = 0;
-          let isPlaying = false;
-          let sceneTimer = null;
-
-          function renderScene(index) {
-            currentScene = index;
-            const s = scenes[index];
-            kickerEl.textContent = s.kicker;
-            visualEl.textContent = s.visual;
-            subEsEl.textContent = s.es;
-            subEnEl.textContent = s.en;
-            progressBar.style.width = s.progress;
-            timecodeEl.textContent = s.time;
-
-            sceneBtns.forEach((btn, idx) => {
-              if (idx === index) {
-                btn.className = 'vsl-scene-btn text-[10px] sm:text-xs px-2.5 py-1 rounded-full border border-gold bg-gold text-charcoal font-semibold transition';
-              } else {
-                btn.className = 'vsl-scene-btn text-[10px] sm:text-xs px-2.5 py-1 rounded-full border border-charcoalBorder bg-charcoal/80 text-boneMuted hover:text-bone transition';
-              }
-            });
-          }
-
-          function startAutoCycle() {
-            stopAutoCycle();
-            isPlaying = true;
-            playLabel.textContent = 'Pausar demo';
-            sceneTimer = setInterval(() => {
-              const next = (currentScene + 1) % scenes.length;
-              renderScene(next);
-            }, 5200);
-          }
-
-          function stopAutoCycle() {
-            isPlaying = false;
-            playLabel.textContent = 'Reanudar demo';
-            if (sceneTimer) {
-              clearInterval(sceneTimer);
-              sceneTimer = null;
-            }
-          }
-
-          function openPlayer() {
-            thumbnail.classList.add('hidden');
-            activePlayer.classList.remove('hidden');
-            renderScene(0);
-            startAutoCycle();
-          }
-
-          thumbnail.addEventListener('click', openPlayer);
-          thumbnail.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              openPlayer();
-            }
-          });
-
-          closeBtn.addEventListener('click', () => {
-            stopAutoCycle();
-            activePlayer.classList.add('hidden');
-            thumbnail.classList.remove('hidden');
-          });
-
-          playPauseBtn.addEventListener('click', () => {
-            if (isPlaying) {
-              stopAutoCycle();
-            } else {
-              startAutoCycle();
-            }
-          });
-
-          sceneBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const idx = parseInt(btn.getAttribute('data-scene'), 10) || 0;
-              renderScene(idx);
-              startAutoCycle();
-            });
-          });
-
-          // Control de idioma de subtítulos
-          function setSubtitleMode(mode) {
-            if (mode === 'en') {
-              subEsEl.classList.add('hidden');
-              subEnEl.classList.remove('hidden');
-            } else if (mode === 'es') {
-              subEsEl.classList.remove('hidden');
-              subEnEl.classList.add('hidden');
-            } else {
-              subEsEl.classList.remove('hidden');
-              subEnEl.classList.remove('hidden');
-            }
-
-            subBtns.forEach((b) => {
-              if (b.getAttribute('data-sub-lang') === mode) {
-                b.className = 'vsl-sub-btn px-2.5 py-1 rounded-full bg-gold text-charcoal font-semibold transition';
-              } else {
-                b.className = 'vsl-sub-btn px-2.5 py-1 rounded-full text-boneMuted hover:text-bone transition';
-              }
-            });
-          }
-
-          subBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-              setSubtitleMode(btn.getAttribute('data-sub-lang'));
-            });
-          });
-
-          // Por defecto mostramos ES+EN o EN listo para probar
-          setSubtitleMode('both');
-        } catch (err) {
-          console.error('Error inicializando reproductor VSL:', err);
-        }
-      }
-
-      // 3. Prototipo de Agenda Interactiva en 3 pasos
+      // 2. Prototipo de Agenda Interactiva en 3 pasos
       function initBookingWidget() {
         try {
           const datesGrid = document.getElementById('dates-grid');
@@ -1201,7 +924,7 @@
         }
       }
 
-      // 4. Explorador interactivo de los 9 Capítulos
+      // 3. Explorador interactivo de los 9 Capítulos
       function initChaptersShowcase() {
         try {
           const pills = document.querySelectorAll('.chapter-pill');
@@ -1224,7 +947,7 @@
         }
       }
 
-      // 5. Acordeón de Preguntas Frecuentes
+      // 4. Acordeón de Preguntas Frecuentes
       function initFaqAccordion() {
         try {
           const toggles = document.querySelectorAll('.faq-toggle');
@@ -1260,7 +983,6 @@
 
       window.addEventListener('DOMContentLoaded', () => {
         initSmoothScroll();
-        initVslPlayer();
         initBookingWidget();
         initChaptersShowcase();
         initFaqAccordion();
