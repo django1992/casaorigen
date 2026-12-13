@@ -5,6 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Casa Origen — Documentales Familiares</title>
 
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1466605808951577');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1466605808951577&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
   <!-- Google Fonts: Cinzel, Cormorant Garamond, Montserrat y Lato -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -504,12 +522,13 @@
           Agendar mi llamada de 45 minutos
         </button>
 
-        <!-- Enlace secundario discreto a WhatsApp -->
+        <!-- Enlace secundario discreto a WhatsApp (con evento Contact de Meta) -->
         <div class="mt-2">
           <a
             href="https://wa.me/584241025215?text=Hola%20Humberto%2C%20vi%20la%20p%C3%A1gina%20de%20Casa%20Origen%20y%20quisiera%20hacer%20una%20consulta%20sobre%20el%20documental%20para%20mis%20padres."
             target="_blank"
             rel="noopener noreferrer"
+            onclick="if(typeof fbq === 'function'){ fbq('track', 'Contact'); }"
             class="inline-flex items-center justify-center gap-2 text-xs sm:text-sm text-boneMuted hover:text-gold transition underline underline-offset-4"
           >
             <svg class="w-4 h-4 text-gold shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
